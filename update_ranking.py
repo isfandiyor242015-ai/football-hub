@@ -8,7 +8,22 @@ from pathlib import Path
 
 from playwright.async_api import async_playwright
 
-UEFA_URL = "https://www.uefa.com/nationalassociations/uefarankings/club/"
+
+# ==========================================
+# UEFA CURRENT SEASON RANKING
+# ==========================================
+
+UEFA_URL = (
+    "https://www.uefa.com/"
+    "nationalassociations/uefarankings/club/seasons/"
+)
+
+SEASON = "2026/27"
+
+
+# ==========================================
+# CLUB LOGOS
+# ==========================================
 
 LOGOS = {
     "bayern munchen": "5",
@@ -37,6 +52,11 @@ LOGOS = {
     "porto": "503",
     "aston villa": "58"
 }
+
+
+# ==========================================
+# COUNTRIES AND FLAGS
+# ==========================================
 
 COUNTRIES = {
     "germany": ("Germany", "de"),
@@ -90,149 +110,264 @@ COUNTRIES = {
 }
 
 
+# ==========================================
+# TEXT NORMALIZATION
+# ==========================================
+
 def normalize(value):
     value = unicodedata.normalize("NFKD", str(value))
+
     value = "".join(
         c for c in value
         if not unicodedata.combining(c)
     )
+
     value = value.casefold()
-    value = re.sub(r"[^a-z0-9]+", " ", value)
+
+    value = re.sub(
+        r"[^a-z0-9]+",
+        " ",
+        value
+    )
+
     return " ".join(value.split())
 
 
+# ==========================================
+# READ OFFICIAL UEFA PAGE
+# ==========================================
+
 async def read_uefa_page():
+
     async with async_playwright() as playwright:
+
         browser = await playwright.chromium.launch(
             headless=True
         )
 
-        page = await browser.new_page(
-            locale="en-GB",
-            viewport={"width": 1440, "height": 1000}
-        )
+        try:
 
-        response = await page.goto(
-            UEFA_URL,
-            wait_until="domcontentloaded",
-            timeout=120000
-        )
-
-        if response and response.status >= 400:
-            raise RuntimeError(
-                f"UEFA returned HTTP {response.status}"
+            page = await browser.new_page(
+                locale="en-GB",
+                viewport={
+                    "width": 1440,
+                    "height": 1200
+                }
             )
 
-        await page.wait_for_timeout(10000)
+            print("Opening UEFA website...")
 
-        page_text = await page.locator("body").inner_text()
+            response = await page.goto(
+                UEFA_URL,
+                wait_until="domcontentloaded",
+                timeout=120000
+            )
 
-        await browser.close()
+            if response and response.status >= 400:
+                raise RuntimeError(
+                    f"UEFA HTTP error: {response.status}"
+                )
 
-        return page_text
+            # Wait for the dynamic ranking table.
+            await page.wait_for_timeout(10000)
 
+            page_text = await page.locator(
+                "body"
+            ).inner_text()
+
+            if not page_text.strip():
+                raise RuntimeError(
+                    "UEFA page returned empty content."
+                )
+
+            if SEASON not in page_text:
+                raise RuntimeError(
+                    f"Expected season {SEASON} "
+                    "was not found on the UEFA page."
+                )
+
+            return page_text
+
+        finally:
+
+            await browser.close()
+
+
+# ==========================================
+# EXTRACT CURRENT SEASON TOP 10
+# ==========================================
 
 def extract_top_ten(page_text):
+
     lines = [
         line.strip()
         for line in page_text.splitlines()
         if line.strip()
     ]
 
-    clubs = []
+    clubs = {}
 
-    for i in range(len(lines) - 3):
+    print("Extracting UEFA ranking...")
 
+    for i in range(len(lines) - 5):
+
+        # Position
         if not re.fullmatch(r"\d{1,2}", lines[i]):
             continue
 
         position = int(lines[i])
 
-        if position < 1 or position > 10:
+        if not 1 <= position <= 10:
             continue
+
+        # Expected row:
+        #
+        # Position
+        # Club
+        # Country
+        # Competition
+        # Matches
+        # Points
 
         name = lines[i + 1]
         association = lines[i + 2]
+        competition = lines[i + 3]
+        matches_text = lines[i + 4]
+        points_text = lines[i + 5]
 
+        # Validate country.
         country_key = normalize(association)
 
         if country_key not in COUNTRIES:
             continue
 
-        # Read the numerical statistics after the country.
-        values = []
-        j = i + 3
-
-        while j < len(lines):
-            value = lines[j].strip()
-
-            if re.fullmatch(r"\d+(?:[.,]\d+)?", value):
-                values.append(value)
-
-            elif value == "-":
-                values.append(value)
-
-            else:
-                break
-
-            j += 1
-
-        # UEFA table contains season values, total coefficient
-        # and association coefficient. Total is second-last.
-        if len(values) < 2:
+        # Validate UEFA competition.
+        if not re.search(
+            r"(?:UEFA\s+)?"
+            r"(?:Champions League|Europa League|Conference League)",
+            competition,
+            re.IGNORECASE
+        ):
             continue
 
-        points_text = values[-2]
-
-        if points_text == "-":
+        # Validate matches.
+        if not re.fullmatch(
+            r"\d+",
+            matches_text
+        ):
             continue
 
-        points = float(points_text.replace(",", "."))
+        # Validate points.
+        if not re.fullmatch(
+            r"\d+(?:[.,]\d{1,3})?",
+            points_text
+        ):
+            continue
+
+        matches = int(matches_text)
+
+        points = float(
+            points_text.replace(",", ".")
+        )
+
+        if points < 0 or points > 100:
+            raise RuntimeError(
+                f"Invalid points for {name}: {points}"
+            )
 
         country, flag = COUNTRIES[country_key]
 
-        clubs.append({
+        club = {
             "position": position,
             "name": name,
             "country": country,
             "flag": flag,
-            "logo": LOGOS.get(normalize(name), ""),
+            "logo": LOGOS.get(
+                normalize(name),
+                ""
+            ),
             "points": points
-        })
+        }
 
-    # Keep one entry for each position.
-    unique = {}
+        # Protect against duplicate entries.
+        if position in clubs:
 
-    for club in clubs:
-        unique[club["position"]] = club
+            if clubs[position] != club:
+                raise RuntimeError(
+                    f"Conflicting data for position {position}"
+                )
 
-    result = [
-        unique[position]
-        for position in range(1, 11)
-        if position in unique
-    ]
+            continue
 
-    if len(result) != 10:
-        raise RuntimeError(
-            "Could not extract all 10 UEFA clubs. "
-            "The page text format may have changed. "
-            f"Found only {len(result)} clubs. "
-            "ranking.json was not overwritten."
+        clubs[position] = club
+
+    # Check that all ten positions exist.
+    expected = set(range(1, 11))
+
+    if set(clubs.keys()) != expected:
+
+        missing = sorted(
+            expected - set(clubs.keys())
         )
 
-    return result
+        raise RuntimeError(
+            "Could not extract all ten clubs. "
+            f"Missing positions: {missing}. "
+            "Old ranking.json was preserved."
+        )
 
+    ranking = [
+        clubs[position]
+        for position in range(1, 11)
+    ]
+
+    # Verify descending points.
+    for i in range(len(ranking) - 1):
+
+        if (
+            ranking[i]["points"]
+            < ranking[i + 1]["points"]
+        ):
+            raise RuntimeError(
+                "Ranking order validation failed. "
+                "Old ranking.json was preserved."
+            )
+
+    # Verify unique club names.
+    names = [
+        normalize(club["name"])
+        for club in ranking
+    ]
+
+    if len(names) != len(set(names)):
+        raise RuntimeError(
+            "Duplicate clubs detected."
+        )
+
+    return ranking
+
+
+# ==========================================
+# SAVE RANKING JSON
+# ==========================================
 
 async def main():
-    print("Opening official UEFA ranking page...")
 
+    print("=" * 45)
+    print("FOOTBALL HUB")
+    print(f"UEFA CURRENT SEASON RANKING {SEASON}")
+    print("=" * 45)
+
+    # Read UEFA page.
     page_text = await read_uefa_page()
 
-    print("Reading ranking information...")
-
+    # Extract ranking.
     ranking = extract_top_ten(page_text)
 
+    # Prepare output.
     output = {
+        "season": SEASON,
+
         "updatedAt": datetime.now(
             timezone.utc
         ).isoformat(),
@@ -242,6 +377,7 @@ async def main():
         "ranking": ranking
     }
 
+    # Save only after all validation succeeds.
     Path("ranking.json").write_text(
         json.dumps(
             output,
@@ -251,15 +387,27 @@ async def main():
         encoding="utf-8"
     )
 
-    print("Successfully saved UEFA Top 10:")
+    print()
+    print("RANKING SUCCESSFULLY UPDATED")
+    print("-" * 45)
 
     for club in ranking:
+
         print(
             f'{club["position"]}. '
-            f'{club["name"]} - '
-            f'{club["points"]:.3f}'
+            f'{club["name"]} '
+            f'({club["country"]}) - '
+            f'{club["points"]:.3f} points'
         )
 
+    print("-" * 45)
+    print("ranking.json saved successfully.")
+
+
+# ==========================================
+# START PROGRAM
+# ==========================================
 
 if __name__ == "__main__":
+
     asyncio.run(main())
