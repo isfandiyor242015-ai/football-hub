@@ -1,0 +1,86 @@
+{
+  "updatedAt": "2026-12-15T09:22:58.661495+00:00",
+  "source": "https://www.uefa.com/nationalassociations/uefarankings/club/",
+  "ranking": [
+    {
+      "position": 1,
+      "name": "Bayern München",
+      "country": "Germany",
+      "flag": "de",
+      "logo": "5",
+      "points": 17.509
+    },
+    {
+      "position": 2,
+      "name": "Arsenal",
+      "country": "England",
+      "flag": "gb-eng",
+      "logo": "57",
+      "points": 21.892
+    },
+    {
+      "position": 3,
+      "name": "Real Madrid",
+      "country": "Spain",
+      "flag": "es",
+      "logo": "86",
+      "points": 17.873
+    },
+    {
+      "position": 4,
+      "name": "Paris",
+      "country": "France",
+      "flag": "fr",
+      "logo": "524",
+      "points": 14.973
+    },
+    {
+      "position": 5,
+      "name": "Inter",
+      "country": "Italy",
+      "flag": "it",
+      "logo": "108",
+      "points": 18.974
+    },
+    {
+      "position": 6,
+      "name": "Barcelona",
+      "country": "Spain",
+      "flag": "es",
+      "logo": "81",
+      "points": 17.873
+    },
+    {
+      "position": 7,
+      "name": "Man City",
+      "country": "England",
+      "flag": "gb-eng",
+      "logo": "65",
+      "points": 21.892
+    },
+    {
+      "position": 8,
+      "name": "Liverpool",
+      "country": "England",
+      "flag": "gb-eng",
+      "logo": "64",
+      "points": 21.892
+    },
+    {
+      "position": 9,
+      "name": "B. Dortmund",
+      "country": "Germany",
+      "flag": "de",
+      "logo": "4",
+      "points": 17.509
+    },
+    {
+      "position": 10,
+      "name": "Leverkusen",
+      "country": "Germany",
+      "flag": "de",
+      "logo": "3",
+      "points": 101.0
+    }
+  ]
+}
