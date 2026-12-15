@@ -180,10 +180,8 @@ async def read_uefa_page():
                     "UEFA page returned empty content."
                 )
 
-            if SEASON not in page_text:
-                raise RuntimeError(
-                    f"Expected season {SEASON} "
-                    "was not found on the UEFA page."
+if not page_text.strip():
+    raise RuntimeError("UEFA page returned empty content.")
                 )
 
             return page_text
