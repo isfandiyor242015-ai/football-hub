@@ -168,7 +168,6 @@ async def read_uefa_page():
                     f"UEFA HTTP error: {response.status}"
                 )
 
-            # Wait for the dynamic ranking table.
             await page.wait_for_timeout(10000)
 
             page_text = await page.locator(
@@ -178,10 +177,6 @@ async def read_uefa_page():
             if not page_text.strip():
                 raise RuntimeError(
                     "UEFA page returned empty content."
-                )
-
-if not page_text.strip():
-    raise RuntimeError("UEFA page returned empty content.")
                 )
 
             return page_text
@@ -209,7 +204,6 @@ def extract_top_ten(page_text):
 
     for i in range(len(lines) - 5):
 
-        # Position
         if not re.fullmatch(r"\d{1,2}", lines[i]):
             continue
 
@@ -218,28 +212,17 @@ def extract_top_ten(page_text):
         if not 1 <= position <= 10:
             continue
 
-        # Expected row:
-        #
-        # Position
-        # Club
-        # Country
-        # Competition
-        # Matches
-        # Points
-
         name = lines[i + 1]
         association = lines[i + 2]
         competition = lines[i + 3]
         matches_text = lines[i + 4]
         points_text = lines[i + 5]
 
-        # Validate country.
         country_key = normalize(association)
 
         if country_key not in COUNTRIES:
             continue
 
-        # Validate UEFA competition.
         if not re.search(
             r"(?:UEFA\s+)?"
             r"(?:Champions League|Europa League|Conference League)",
@@ -248,14 +231,12 @@ def extract_top_ten(page_text):
         ):
             continue
 
-        # Validate matches.
         if not re.fullmatch(
             r"\d+",
             matches_text
         ):
             continue
 
-        # Validate points.
         if not re.fullmatch(
             r"\d+(?:[.,]\d{1,3})?",
             points_text
@@ -287,7 +268,6 @@ def extract_top_ten(page_text):
             "points": points
         }
 
-        # Protect against duplicate entries.
         if position in clubs:
 
             if clubs[position] != club:
@@ -299,7 +279,6 @@ def extract_top_ten(page_text):
 
         clubs[position] = club
 
-    # Check that all ten positions exist.
     expected = set(range(1, 11))
 
     if set(clubs.keys()) != expected:
@@ -319,7 +298,6 @@ def extract_top_ten(page_text):
         for position in range(1, 11)
     ]
 
-    # Verify descending points.
     for i in range(len(ranking) - 1):
 
         if (
@@ -331,7 +309,6 @@ def extract_top_ten(page_text):
                 "Old ranking.json was preserved."
             )
 
-    # Verify unique club names.
     names = [
         normalize(club["name"])
         for club in ranking
@@ -356,13 +333,10 @@ async def main():
     print(f"UEFA CURRENT SEASON RANKING {SEASON}")
     print("=" * 45)
 
-    # Read UEFA page.
     page_text = await read_uefa_page()
 
-    # Extract ranking.
     ranking = extract_top_ten(page_text)
 
-    # Prepare output.
     output = {
         "season": SEASON,
 
@@ -375,7 +349,6 @@ async def main():
         "ranking": ranking
     }
 
-    # Save only after all validation succeeds.
     Path("ranking.json").write_text(
         json.dumps(
             output,
