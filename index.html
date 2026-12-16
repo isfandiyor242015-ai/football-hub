@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -288,8 +289,6 @@
       color: var(--muted);
     }
 
-    /* TOP CLUB RANKING */
-
     .ranking-section {
       background: #0e141e;
       border-top: 1px solid var(--border);
@@ -446,32 +445,8 @@
       font-weight: bold;
     }
 
-    .team {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .team.home {
-      justify-content: flex-end;
-      text-align: right;
-    }
-
-    .team.away {
-      justify-content: flex-start;
-      text-align: left;
-    }
-
     .team-name {
       overflow-wrap: anywhere;
-    }
-
-    .team-logo {
-      width: 34px;
-      height: 34px;
-      object-fit: contain;
-      flex-shrink: 0;
     }
 
     .team-fallback {
@@ -543,127 +518,54 @@
       gap: 15px;
       flex-wrap: wrap;
     }
-    
-/* RECENT TRANSFERS */
 
-.transfers-section {
-  background: #0e141e;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.transfer-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.transfer-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 22px;
-  transition: transform 0.2s, border-color 0.2s;
-}
-
-.transfer-card:hover {
-  transform: translateY(-3px);
-  border-color: #b8f34b80;
-}
-
-.transfer-card h3 {
-  font-size: 17px;
-  margin: 12px 0 8px;
-}
-
-.transfer-card p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 12px;
-}
-
-.transfer-card a {
-  color: var(--lime);
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.transfer-date {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-@media (max-width: 760px) {
-  .transfer-list {
-    grid-template-columns: 1fr;
-  }
-}
-    @media (max-width: 760px) {
-      .grid,
-      .competition-list {
-        grid-template-columns: 1fr;
-      }
-
-      .nav-links {
-        gap: 13px;
-      }
-
-      .hero {
-        min-height: 420px;
-      }
-
-      .hero p {
-        font-size: 15px;
-      }
-
-      .schedule-panel {
-        padding: 14px;
-      }
-
-      .match-teams {
-        font-size: 13px;
-        gap: 6px;
-      }
+    .transfers-section {
+      background: #0e141e;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
-    @media (max-width: 500px) {
-      .team {
-        flex-direction: column;
-        gap: 5px;
-        text-align: center !important;
-      }
-
-      .team.home,
-      .team.away {
-        justify-content: center;
-      }
-
-      .team-logo {
-        width: 30px;
-        height: 30px;
-      }
-
-      .rank-row {
-        grid-template-columns: 38px minmax(0, 1fr) auto;
-        gap: 10px;
-        padding: 13px;
-      }
-
-      .rank-country {
-        grid-column: 2;
-        grid-row: 2;
-        margin-top: -5px;
-      }
-
-      .rank-points {
-        grid-column: 3;
-        grid-row: 2;
-        font-size: 13px;
-      }
+    .transfer-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
 
+    .transfer-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
 
-    /* CONTACT US */
+    .transfer-card:hover {
+      transform: translateY(-3px);
+      border-color: #b8f34b80;
+    }
+
+    .transfer-card h3 {
+      font-size: 17px;
+      margin: 12px 0 8px;
+    }
+
+    .transfer-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .transfer-card a {
+      color: var(--lime);
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .transfer-date {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
     .contact-section {
       padding: 75px 0;
       background: var(--bg);
@@ -743,10 +645,77 @@
       color: var(--lime);
     }
 
-    @media (max-width: 600px) {
-      .contact-container { padding: 23px; }
+    @media (max-width: 760px) {
+      .grid,
+      .competition-list {
+        grid-template-columns: 1fr;
+      }
+
+      .transfer-list {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 13px;
+      }
+
+      .hero {
+        min-height: 420px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .schedule-panel {
+        padding: 14px;
+      }
+
+      .match-teams {
+        font-size: 13px;
+        gap: 6px;
+      }
     }
 
+    @media (max-width: 500px) {
+      .team {
+        flex-direction: column;
+        gap: 5px;
+        text-align: center !important;
+      }
+
+      .team.home,
+      .team.away {
+        justify-content: center;
+      }
+
+      .team-logo {
+        width: 30px;
+        height: 30px;
+      }
+
+      .rank-row {
+        grid-template-columns: 38px minmax(0, 1fr) auto;
+        gap: 10px;
+        padding: 13px;
+      }
+
+      .rank-country {
+        grid-column: 2;
+        grid-row: 2;
+        margin-top: -5px;
+      }
+
+      .rank-points {
+        grid-column: 3;
+        grid-row: 2;
+        font-size: 13px;
+      }
+
+      .contact-container {
+        padding: 23px;
+      }
+    }
   </style>
 </head>
 
@@ -786,7 +755,7 @@
           <p>
             Discover the world's biggest football clubs,
             follow major competitions and explore upcoming matches.
-            Everything about football in one place.Made by Isfandiyor.
+            Everything about football in one place. Made by Isfandiyor.
           </p>
 
           <a href="#clubs" class="button">Explore Clubs</a>
@@ -815,7 +784,7 @@
                    alt="Real Madrid logo">
             </div>
             <h3>Real Madrid</h3>
-            <p>One of the most successful football clubs in the world.Where played Cristiano Ronaldo.</p>
+            <p>One of the most successful football clubs in the world. Where Cristiano Ronaldo played.</p>
             <span class="tag">SPAIN</span>
           </article>
 
@@ -825,7 +794,7 @@
                    alt="Barcelona logo">
             </div>
             <h3>Barcelona</h3>
-            <p>A famous Spanish club known for its attacking football.Where played Lionel Messi.</p>
+            <p>A famous Spanish club known for its attacking football. Where Lionel Messi played.</p>
             <span class="tag">SPAIN</span>
           </article>
 
@@ -835,7 +804,7 @@
                    alt="Manchester City logo">
             </div>
             <h3>Manchester City</h3>
-            <p>One of the leading clubs in English and European football.Where plays Erling Haaland.</p>
+            <p>One of the leading clubs in English and European football. Where Erling Haaland plays.</p>
             <span class="tag">ENGLAND</span>
           </article>
 
@@ -968,11 +937,13 @@
             <div class="schedule-controls">
               <select id="competitionFilter" aria-label="Filter competition">
                 <option value="all">All Competitions</option>
+                <option value="UEFA Champions League">Champions League</option>
                 <option value="Premier League">Premier League</option>
                 <option value="La Liga">La Liga</option>
                 <option value="Bundesliga">Bundesliga</option>
                 <option value="Ligue 1">Ligue 1</option>
               </select>
+
               <button id="refreshMatches" class="refresh-button" type="button">
                 ↻ Refresh
               </button>
@@ -993,37 +964,40 @@
         </div>
       </div>
     </section>
-<!-- RECENT TRANSFERS SECTION -->
 
-<section id="transfers" class="transfers-section">
-  <div class="container">
+    <!-- RECENT TRANSFERS SECTION -->
 
-    <div class="section-heading">
-      <div>
-        <span class="eyebrow">LATEST FOOTBALL NEWS</span>
-        <h2>Recent <span class="accent">Transfers</span></h2>
+    <section id="transfers" class="transfers-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">LATEST FOOTBALL NEWS</span>
+            <h2>Recent <span class="accent">Transfers</span></h2>
+          </div>
+
+          <p>Latest transfer news from BBC Sport.</p>
+        </div>
+
+        <div id="transferList" class="transfer-list">
+          <div class="message">Loading transfer news...</div>
+        </div>
+
+        <p class="ranking-note">
+          News source:
+          <a href="https://www.bbc.co.uk/sport/football"
+             target="_blank"
+             rel="noopener noreferrer"
+             style="color: var(--lime);">
+            BBC Sport
+          </a>
+        </p>
+
       </div>
+    </section>
 
-      <p>Latest transfer news from BBC Sport.</p>
-    </div>
+    <!-- CONTACT SECTION -->
 
-    <div id="transferList" class="transfer-list">
-      <div class="message">Loading transfer news...</div>
-    </div>
-
-    <p class="ranking-note">
-      News source:
-      <a href="https://www.bbc.co.uk/sport/football"
-         target="_blank"
-         rel="noopener noreferrer"
-         style="color: var(--lime);">
-        BBC Sport
-      </a>
-    </p>
-
-  </div>
-</section>   
-    
     <section id="contact" class="contact-section">
       <div class="contact-container">
         <span class="eyebrow">GET IN TOUCH</span>
@@ -1033,7 +1007,6 @@
         </p>
 
         <form id="contact-form" class="contact-form">
-          <!-- Replace YOUR_WEB3FORMS_ACCESS_KEY with your Web3Forms Access Key. -->
           <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
           <input type="hidden" name="subject" value="New message from FOOTBALL HUB">
           <input type="hidden" name="from_name" value="FOOTBALL HUB Website">
@@ -1071,8 +1044,8 @@
           <p>
             FOOTBALL HUB is a football fan website created to explore
             famous clubs, major competitions, fixtures and results.
-            Demo fixtures are included. You can edit the matches
-            in the JavaScript section of this file. Made by Isfandiyor.
+            Match information is loaded from an external football data source.
+            Made by Isfandiyor.
           </p>
         </div>
 
@@ -1089,7 +1062,6 @@
   </footer>
 
   <script>
-
     // AUTOMATIC UEFA CLUB RANKING
 
     const rankingList = document.getElementById("rankingList");
@@ -1186,66 +1158,72 @@
 
     // LOAD RECENT TRANSFER NEWS
 
-async function loadTransfers() {
-  const transferList = document.getElementById("transferList");
+    async function loadTransfers() {
+      const transferList = document.getElementById("transferList");
 
-  try {
-    const response = await fetch("transfers.json");
+      try {
+        const response = await fetch("transfers.json");
 
-    if (!response.ok) {
-      throw new Error("Could not load transfers.json");
+        if (!response.ok) {
+          throw new Error("Could not load transfers.json");
+        }
+
+        const transfers = await response.json();
+
+        if (!transfers.length) {
+          transferList.innerHTML =
+            '<div class="message">No recent transfer news found.</div>';
+          return;
+        }
+
+        transferList.innerHTML = "";
+
+        transfers.forEach(function (item) {
+          const card = document.createElement("article");
+          card.className = "transfer-card";
+
+          const date = document.createElement("span");
+          date.className = "transfer-date";
+          date.textContent = item.date || "Latest news";
+
+          const title = document.createElement("h3");
+          title.textContent = item.title;
+
+          const description = document.createElement("p");
+          description.textContent = item.description || "";
+
+          const link = document.createElement("a");
+          link.href = item.link;
+          link.textContent = "Read full story →";
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+
+          card.append(date, title, description, link);
+          transferList.appendChild(card);
+        });
+
+      } catch (error) {
+        console.error("Transfer news error:", error);
+        transferList.innerHTML =
+          '<div class="message">Transfer news is not available yet. Please try again later.</div>';
+      }
     }
 
-    const transfers = await response.json();
+    loadTransfers();
 
-    if (!transfers.length) {
-      transferList.innerHTML =
-        '<div class="message">No recent transfer news found.</div>';
-      return;
-    }
-
-    transferList.innerHTML = "";
-
-    transfers.forEach(function (item) {
-      const card = document.createElement("article");
-      card.className = "transfer-card";
-
-      const date = document.createElement("span");
-      date.className = "transfer-date";
-      date.textContent = item.date || "Latest news";
-
-      const title = document.createElement("h3");
-      title.textContent = item.title;
-
-      const description = document.createElement("p");
-      description.textContent = item.description || "";
-
-      const link = document.createElement("a");
-      link.href = item.link;
-      link.textContent = "Read full story →";
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-
-      card.append(date, title, description, link);
-      transferList.appendChild(card);
-    });
-
-  } catch (error) {
-    transferList.innerHTML =
-      '<div class="message">Transfer news is not available yet. Please try again later.</div>';
-  }
-}
-
-loadTransfers();
-
-    // AUTOMATIC MATCH SCHEDULE (no API key required)
-    // The public CSV files are updated daily by open-matchday.
+    // AUTOMATIC MATCH SCHEDULE
+    // The public CSV files are updated by open-matchday.
 
     const matchList = document.getElementById("matchList");
     const competitionFilter = document.getElementById("competitionFilter");
     const refreshMatches = document.getElementById("refreshMatches");
 
+    // CHAMPIONS LEAGUE ADDED HERE
     const matchSources = [
+      {
+        name: "UEFA Champions League",
+        folder: "UEFA_1_champions-league"
+      },
       {
         name: "Premier League",
         folder: "ENG_1_premier-league"
@@ -1302,6 +1280,7 @@ loadTransfers();
       }
 
       if (!rows.length) return [];
+
       const headers = rows.shift().map(header => header.trim());
 
       return rows.map(cells => {
@@ -1325,10 +1304,12 @@ loadTransfers();
 
     function displayMatchDate(date, time) {
       if (!date) return "Date to be confirmed";
+
       const parts = date.split("-");
       const readableDate = parts.length === 3
         ? `${parts[2]}.${parts[1]}.${parts[0]}`
         : date;
+
       return time ? `${readableDate} · ${time}` : readableDate;
     }
 
@@ -1336,14 +1317,17 @@ loadTransfers();
       const response = await fetch(`${url}?refresh=${Date.now()}`, {
         cache: "no-store"
       });
+
       if (!response.ok) {
         throw new Error(`Could not load match data (${response.status})`);
       }
+
       return parseCSV(await response.text());
     }
 
     async function getLeagueMatches(league) {
       const folderURL = `${matchDataBase}${league.folder}/`;
+
       const [fixtures, results] = await Promise.all([
         fetchCSV(`${folderURL}fixtures_2627.csv`),
         fetchCSV(`${folderURL}results_2627.csv`)
@@ -1369,7 +1353,7 @@ loadTransfers();
     }
 
     // Club crest IDs from football-data.org.
-    // Names are normalized so common variations (FC, CF, accents, punctuation) match too.
+
     const clubCrests = {
       // Premier League
       "arsenal": 57,
@@ -1502,15 +1486,12 @@ loadTransfers();
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .replace(/&/g, " and ")
-        // Remove only generic club words. Keep AC, AS and RB because
-        // they are part of names such as AC Milan, AS Roma and RB Leipzig.
         .replace(/\b(fc|cf|afc|ssc|sc|sv)\b/g, " ")
         .replace(/[^a-z0-9 ]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
     }
 
-    // Common spellings used by different fixture feeds.
     const clubCrestAliases = {
       "man utd": 66,
       "man united": 66,
@@ -1541,7 +1522,6 @@ loadTransfers();
       "olympique lyonnais": 523
     };
 
-    // Additional club logos and alternate names for teams used by the fixtures.
     const extraClubCrests = {
       "rcd espanyol de barcelona": "https://crests.football-data.org/80.svg",
       "espanyol": "https://crests.football-data.org/80.svg",
@@ -1616,7 +1596,6 @@ loadTransfers();
         ${createTeamMarkup(match.away, "away")}
       `;
 
-      // Try the other common image format once, then show club initials.
       teams.querySelectorAll(".team-logo").forEach(img => {
         img.addEventListener("error", function () {
           if (!this.dataset.triedAlternative) {
@@ -1650,6 +1629,7 @@ loadTransfers();
 
     function renderMatches(allMatches) {
       const selectedCompetition = competitionFilter.value;
+
       const filtered = selectedCompetition === "all"
         ? allMatches
         : allMatches.filter(match => match.competition === selectedCompetition);
@@ -1723,14 +1703,13 @@ loadTransfers();
     }
 
     refreshMatches.addEventListener("click", loadMatches);
+
     competitionFilter.addEventListener("change", function () {
       renderMatches(cachedMatches);
     });
 
+    // CONTACT FORM: Web3Forms
 
-
-    // CONTACT FORM: Web3Forms sends messages to the email verified
-    // when the Access Key was created.
     const contactForm = document.getElementById("contact-form");
     const contactResult = document.getElementById("contact-result");
     const contactButton = document.getElementById("contact-submit");
@@ -1739,8 +1718,10 @@ loadTransfers();
       event.preventDefault();
 
       const accessKey = contactForm.elements.access_key.value.trim();
-      if (!accessKey || accessKey === "df68edcf-3021-46c8-b9a5-e5dec518ef43") {
-        contactResult.textContent = "The website owner needs to add the Web3Forms Access Key first.";
+
+      if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
+        contactResult.textContent =
+          "The website owner needs to add the Web3Forms Access Key first.";
         return;
       }
 
@@ -1754,17 +1735,20 @@ loadTransfers();
           body: new FormData(contactForm),
           headers: { Accept: "application/json" }
         });
+
         const result = await response.json();
 
         if (response.ok && result.success) {
           contactResult.textContent = "Your message has been sent successfully!";
           contactForm.reset();
         } else {
-          contactResult.textContent = result.message || "Message could not be sent. Please try again.";
+          contactResult.textContent =
+            result.message || "Message could not be sent. Please try again.";
         }
       } catch (error) {
         console.error("Contact form error:", error);
-        contactResult.textContent = "Connection error. Please try again later.";
+        contactResult.textContent =
+          "Connection error. Please try again later.";
       } finally {
         contactButton.disabled = false;
         contactButton.textContent = "Send Message";
@@ -1772,7 +1756,8 @@ loadTransfers();
     });
 
     loadMatches();
-    // Refresh the displayed data every 6 hours. The source itself updates daily.
+
+    // Refresh displayed data every 6 hours.
     setInterval(loadMatches, 6 * 60 * 60 * 1000);
   </script>
 
