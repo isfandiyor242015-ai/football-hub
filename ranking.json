@@ -1,6 +1,6 @@
 {
   "season": "2026/27",
-  "updatedAt": "2026-12-17T13:07:16.770354+00:00",
+  "updatedAt": "2026-12-17T22:07:02.481961+00:00",
   "source": "https://www.uefa.com/nationalassociations/uefarankings/club/seasons/",
   "ranking": [
     {
@@ -29,6 +29,14 @@
     },
     {
       "position": 4,
+      "name": "Monaco",
+      "country": "France",
+      "flag": "fr",
+      "logo": "",
+      "points": 15.5
+    },
+    {
+      "position": 5,
       "name": "Real Betis",
       "country": "Spain",
       "flag": "es",
@@ -36,7 +44,7 @@
       "points": 15.0
     },
     {
-      "position": 5,
+      "position": 6,
       "name": "B. Dortmund",
       "country": "Germany",
       "flag": "de",
@@ -44,7 +52,7 @@
       "points": 15.0
     },
     {
-      "position": 6,
+      "position": 7,
       "name": "Como",
       "country": "Italy",
       "flag": "it",
@@ -52,7 +60,15 @@
       "points": 15.0
     },
     {
-      "position": 7,
+      "position": 8,
+      "name": "Freiburg",
+      "country": "Germany",
+      "flag": "de",
+      "logo": "",
+      "points": 14.25
+    },
+    {
+      "position": 9,
       "name": "Arsenal",
       "country": "England",
       "flag": "gb-eng",
@@ -60,28 +76,12 @@
       "points": 14.0
     },
     {
-      "position": 8,
+      "position": 10,
       "name": "Liverpool",
       "country": "England",
       "flag": "gb-eng",
       "logo": "64",
       "points": 14.0
-    },
-    {
-      "position": 9,
-      "name": "Sporting CP",
-      "country": "Portugal",
-      "flag": "pt",
-      "logo": "",
-      "points": 14.0
-    },
-    {
-      "position": 10,
-      "name": "Aston Villa",
-      "country": "England",
-      "flag": "gb-eng",
-      "logo": "58",
-      "points": 13.0
     }
   ]
 }
