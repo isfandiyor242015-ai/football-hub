@@ -1481,24 +1481,33 @@
     };
 
     function normalizeClubName(name) {
-      let value = String(name || "")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\\u0300-\\u036f]/g, "")
-        .replace(/&/g, " and ")
-        .trim();
+      let value = String(name || '').trim();
 
-      // Remove provider-added team codes, including codes attached to names.
+      // Remove short uppercase provider codes attached to either end of a team name.
       value = value
-        .replace(/^hu(?=hull)/, "")
-        .replace(/(?<=hull)hu$/, "")
-        .replace(/^sv\\s*/, "")
-        .replace(/sv$/, "")
-        .replace(/\\b(fc|cf|afc|ssc|sc|sv)\\b/g, " ")
-        .replace(/[^a-z0-9 ]/g, " ")
-        .replace(/\\s+/g, " ")
+        .replace(/^R\.R\.\s*/i, '')
+        .replace(/^(?:HU|SV|FC|BR|SE|BA|EI|SC|HA|SP|OL|CA|MA|BO|FU)+(?=[A-Z])/g, '')
+        .replace(/(?<=[a-z0-9)])(?:FC|SV|BR|SE|BA|EI|SC|HA|HU|SP|OL|CA|MA|BO)$/g, '')
+        .replace(/\s+(?:FC|SV|BR|SE|BA|EI|SC|HA|HU|SP|OL|CA|MA|BO)$/i, '');
+
+      value = value.toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/&/g, ' and ')
+        .replace(/\b(fc|cf|afc|ssc|sc|sv)\b/g, ' ')
+        .replace(/[^a-z0-9 ]/g, ' ')
+        .replace(/\s+/g, ' ')
         .trim();
 
+      // Normalize common malformed provider labels to the club's canonical name.
+      if (value.includes('mainz')) return 'mainz 05';
+      if (value.includes('koln') || value.includes('cologne')) return 'koln';
+      if (value.includes('werder bremen')) return 'werder bremen';
+      if (value.includes('racing club')) return 'racing club';
+      if (value.includes('elversberg')) return 'elversberg';
+      if (value.includes('hull')) return 'hull';
+      if (value.includes('osasuna')) return 'osasuna';
+      if (value.includes('marseille')) return 'marseille';
       return value;
     }
 
@@ -1534,7 +1543,15 @@
       "ca osasuna": 79,
       "bayern munchen": 5,
       "1 fsv mainz 05": 15,
-      "bayer 04 leverkusen": 3
+      "bayer 04 leverkusen": 3,
+      "koln": 1,
+      "cologne": 1,
+      "hamburger sv": 7,
+      "hull city": 322,
+      "racing club": 745,
+      "racing santander": 745,
+      "olympique de marseille": 516,
+      "werder bremen": 12
     };
 
     const extraClubCrests = {
@@ -1561,7 +1578,6 @@
       "paderborn": "https://assets.football-logos.cc/logos/germany/1500x1500/paderborn.6f11a6bf.png",
       "elversberg": "https://commons.wikimedia.org/wiki/Special:FilePath/SV_Elversberg_Logo_2021.svg",
       "07 elversberg": "https://commons.wikimedia.org/wiki/Special:FilePath/SV_Elversberg_Logo_2021.svg",
-      "elversberg": "https://commons.wikimedia.org/wiki/Special:FilePath/SV_Elversberg_Logo_2021.svg",
       "hamburger": "https://assets.football-logos.cc/logos/germany/1500x1500/hamburger-sv.4429099c.png",
       "hull": "https://logo-index.com/wp-content/uploads/2026/06/hull-city.svg",
       "hull city": "https://logo-index.com/wp-content/uploads/2026/06/hull-city.svg",
