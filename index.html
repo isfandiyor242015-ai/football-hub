@@ -1719,7 +1719,7 @@
 
       const accessKey = contactForm.elements.access_key.value.trim();
 
-      if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
+      if (!accessKey) {
         contactResult.textContent =
           "The website owner needs to add the Web3Forms Access Key first.";
         return;
