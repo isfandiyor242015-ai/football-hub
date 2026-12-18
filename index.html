@@ -1481,15 +1481,25 @@
     };
 
     function normalizeClubName(name) {
-      return String(name || "")
+      let value = String(name || "")
         .toLowerCase()
         .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[\\u0300-\\u036f]/g, "")
         .replace(/&/g, " and ")
-        .replace(/\b(fc|cf|afc|ssc|sc|sv)\b/g, " ")
-        .replace(/[^a-z0-9 ]/g, " ")
-        .replace(/\s+/g, " ")
         .trim();
+
+      // Remove provider-added team codes, including codes attached to names.
+      value = value
+        .replace(/^hu(?=hull)/, "")
+        .replace(/(?<=hull)hu$/, "")
+        .replace(/^sv\\s*/, "")
+        .replace(/sv$/, "")
+        .replace(/\\b(fc|cf|afc|ssc|sc|sv)\\b/g, " ")
+        .replace(/[^a-z0-9 ]/g, " ")
+        .replace(/\\s+/g, " ")
+        .trim();
+
+      return value;
     }
 
     const clubCrestAliases = {
@@ -1550,15 +1560,14 @@
       "paderborn 07": "https://assets.football-logos.cc/logos/germany/1500x1500/paderborn.6f11a6bf.png",
       "paderborn": "https://assets.football-logos.cc/logos/germany/1500x1500/paderborn.6f11a6bf.png",
       "elversberg": "https://commons.wikimedia.org/wiki/Special:FilePath/SV_Elversberg_Logo_2021.svg",
-      "07 elversbergsv": "https://commons.wikimedia.org/wiki/Special:FilePath/SV_Elversberg_Logo_2021.svg",
+      "07 elversberg": "https://commons.wikimedia.org/wiki/Special:FilePath/SV_Elversberg_Logo_2021.svg",
+      "elversberg": "https://commons.wikimedia.org/wiki/Special:FilePath/SV_Elversberg_Logo_2021.svg",
       "hamburger": "https://assets.football-logos.cc/logos/germany/1500x1500/hamburger-sv.4429099c.png",
       "hull": "https://logo-index.com/wp-content/uploads/2026/06/hull-city.svg",
       "hull city": "https://logo-index.com/wp-content/uploads/2026/06/hull-city.svg",
-      "huhull": "https://logo-index.com/wp-content/uploads/2026/06/hull-city.svg",
-      "hullhu": "https://logo-index.com/wp-content/uploads/2026/06/hull-city.svg",
-      "racing club": "https://assets.football-logos.cc/logos/spain/256x256/racing.0307d989.png",
-      "r r racing club": "https://assets.football-logos.cc/logos/spain/256x256/racing.0307d989.png",
-      "racing santander": "https://assets.football-logos.cc/logos/spain/256x256/racing.0307d989.png"
+      "racing club": "https://logo-index.com/wp-content/uploads/2026/06/racing-de-santander.svg",
+      "r r racing club": "https://logo-index.com/wp-content/uploads/2026/06/racing-de-santander.svg",
+      "racing santander": "https://logo-index.com/wp-content/uploads/2026/06/racing-de-santander.svg"
     };
 
     function getClubCrestId(name) {
