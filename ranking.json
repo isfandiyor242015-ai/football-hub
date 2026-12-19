@@ -1,6 +1,6 @@
 {
   "season": "2026/27",
-  "updatedAt": "2026-12-19T12:10:05.357712+00:00",
+  "updatedAt": "2026-12-19T21:20:14.352573+00:00",
   "source": "https://www.uefa.com/nationalassociations/uefarankings/club/seasons/",
   "ranking": [
     {
@@ -32,7 +32,7 @@
       "name": "Monaco",
       "country": "France",
       "flag": "fr",
-      "logo": "548",
+      "logo": "",
       "points": 15.5
     },
     {
@@ -40,7 +40,7 @@
       "name": "Real Betis",
       "country": "Spain",
       "flag": "es",
-      "logo": "90",
+      "logo": "",
       "points": 15.0
     },
     {
@@ -56,7 +56,7 @@
       "name": "Como",
       "country": "Italy",
       "flag": "it",
-      "logo": "739",
+      "logo": "",
       "points": 15.0
     },
     {
@@ -64,7 +64,7 @@
       "name": "Freiburg",
       "country": "Germany",
       "flag": "de",
-      "logo": "17",
+      "logo": "",
       "points": 14.25
     },
     {
